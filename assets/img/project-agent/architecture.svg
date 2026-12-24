@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="820" viewBox="0 0 680 820" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">Codex 与飞书如何处理同一件事</title>
+<desc id="desc">工作区从当前目录进入，飞书按群和话题定位。两边共用项目身份、任务与主责规则，分别按原通道交付。定时复盘的候选经过验证后才影响下一次请求。</desc>
+<style>
+ text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#162f43}
+ .title{font-size:29px;font-weight:650}.body{font-size:23px;font-weight:550}.note{font-size:20px;fill:#395166}
+ .cap{font-size:20px;font-weight:650;fill:#116658}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:25px;font-weight:600;fill:#116658}
+ .white{fill:#fff}.muted{fill:#c5e6f1}.amber{fill:#99510e}
+</style>
+<defs>
+ <marker id="tip" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8Z" fill="#476778"/></marker>
+ <marker id="loop" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8Z" fill="#137c6b"/></marker>
+</defs>
+<rect x="1" y="1" width="678" height="818" rx="21" fill="#fff" stroke="#d3dfe8" stroke-width="2"/>
+<rect x="28" y="26" width="58" height="38" rx="8" fill="#e2f4ef" stroke="none" stroke-width="1.7"/>
+<text class="cap" x="57" y="53" text-anchor="middle">01</text>
+<text class="title" x="104" y="55" text-anchor="start">两个入口，共用一套判断规则</text>
+<rect x="28" y="92" width="300" height="96" rx="12" fill="#edf4fb" stroke="#c8dcea" stroke-width="1.7"/>
+<text class="body" x="178" y="130" text-anchor="middle">Codex 工作区</text>
+<text class="note" x="178" y="163" text-anchor="middle">目录 · 当前任务 · 改动</text>
+<rect x="352" y="92" width="300" height="96" rx="12" fill="#edf4fb" stroke="#c8dcea" stroke-width="1.7"/>
+<text class="body" x="502" y="130" text-anchor="middle">飞书 Bridge</text>
+<text class="note" x="502" y="163" text-anchor="middle">群 → 项目 · 话题 → 线程</text>
+<path d="M178 188V207H502V188" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 207V231" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="66" y="232" width="548" height="92" rx="12" fill="#16364f" stroke="none" stroke-width="1.7"/>
+<text class="body white" x="340" y="269" text-anchor="middle">核对项目身份与任务状态</text>
+<text class="note muted" x="340" y="302" text-anchor="middle">AGENTS.md  ·  Trellis  ·  Hook</text>
+<path d="M340 324V358" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="66" y="359" width="548" height="98" rx="12" fill="#e6f6f1" stroke="#a5d7ca" stroke-width="1.7"/>
+<text class="body" x="340" y="399" text-anchor="middle">按本轮要交付的结果选主责</text>
+<text class="note" x="340" y="433" text-anchor="middle">只读必要的操作卡、依赖与地图</text>
+<path d="M340 457V480H178V502" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M340 480H502V502" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="28" y="503" width="300" height="94" rx="12" fill="#f3f6f9" stroke="#d7e2e8" stroke-width="1.7"/>
+<rect x="352" y="503" width="300" height="94" rx="12" fill="#f3f6f9" stroke="#d7e2e8" stroke-width="1.7"/>
+<text class="body" x="178" y="540" text-anchor="middle">本地证据</text>
+<text class="note" x="178" y="573" text-anchor="middle">源码 · 配置 · 测试</text>
+<text class="body" x="502" y="540" text-anchor="middle">平台证据</text>
+<text class="note" x="502" y="573" text-anchor="middle">按需经 MCP 核实</text>
+<path d="M178 597V616H502V597" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 616V638" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="66" y="639" width="548" height="78" rx="12" fill="#16364f" stroke="none" stroke-width="1.7"/>
+<text class="body white" x="340" y="673" text-anchor="middle">核实结果，沿原入口回复</text>
+<text class="note muted" x="340" y="701" text-anchor="middle">已确认的事实 · 缺口 · 下一步</text>
+<path d="M340 717V747" fill="none" stroke="#137c6b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#loop)"/>
+<rect x="66" y="748" width="548" height="48" rx="12" fill="#e6f6f1" stroke="none" stroke-width="1.7"/>
+<text class="cap" x="340" y="780" text-anchor="middle">整理错例 → 回归验证 → 更新规则</text>
+<path d="M66 772H15V406H65" fill="none" stroke="#137c6b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#loop)"/>
+</svg>

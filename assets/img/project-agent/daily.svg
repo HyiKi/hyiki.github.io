@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="776" viewBox="0 0 680 776" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">每天的定时任务如何连接起来</title>
+<desc id="desc">白天先记录代码和数据的变化，傍晚整理人工会话中的纠正，晚上用独立样本比较新旧判断。定时巡检独立运行，缺失采集单独列出。</desc>
+<style>
+ text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#162f43}
+ .title{font-size:29px;font-weight:650}.body{font-size:23px;font-weight:550}.note{font-size:20px;fill:#395166}
+ .cap{font-size:20px;font-weight:650;fill:#116658}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:25px;font-weight:600;fill:#116658}
+ .white{fill:#fff}.muted{fill:#c5e6f1}.amber{fill:#99510e}
+</style>
+<defs>
+ <marker id="tip" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8Z" fill="#476778"/></marker>
+ <marker id="loop" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4 0 8Z" fill="#137c6b"/></marker>
+</defs>
+<rect x="1" y="1" width="678" height="774" rx="21" fill="#fff" stroke="#d3dfe8" stroke-width="2"/>
+<rect x="28" y="26" width="58" height="38" rx="8" fill="#e2f4ef" stroke="none" stroke-width="1.7"/>
+<text class="cap" x="57" y="53" text-anchor="middle">02</text>
+<text class="title" x="104" y="55" text-anchor="start">把一天的变化变成可验证的改进</text>
+<path d="M145 134V464" fill="none" stroke="#137c6b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text class="mono" x="30" y="142" text-anchor="start">09:00</text>
+<circle cx="145" cy="134" r="8" fill="#137c6b" stroke="#fff" stroke-width="3"/>
+<rect x="173" y="90" width="476" height="91" rx="12" fill="#f1f6fa" stroke="none" stroke-width="1.7"/>
+<text class="body" x="194" y="127" text-anchor="start">核对代码变化</text>
+<text class="note" x="194" y="160" text-anchor="start">固定前后版本，找出改变的调用关系</text>
+<text class="mono" x="30" y="252" text-anchor="start">09:30</text>
+<circle cx="145" cy="244" r="8" fill="#137c6b" stroke="#fff" stroke-width="3"/>
+<rect x="173" y="200" width="476" height="91" rx="12" fill="#f1f6fa" stroke="none" stroke-width="1.7"/>
+<text class="body" x="194" y="237" text-anchor="start">核对数据变化</text>
+<text class="note" x="194" y="270" text-anchor="start">检查字段、关联键和读写方是否变化</text>
+<text class="mono" x="30" y="362" text-anchor="start">18:30</text>
+<circle cx="145" cy="354" r="8" fill="#137c6b" stroke="#fff" stroke-width="3"/>
+<rect x="173" y="310" width="476" height="91" rx="12" fill="#f1f6fa" stroke="none" stroke-width="1.7"/>
+<text class="body" x="194" y="347" text-anchor="start">整理人工会话</text>
+<text class="note" x="194" y="380" text-anchor="start">两种入口去重，留下错例和纠正依据</text>
+<text class="mono" x="30" y="472" text-anchor="start">20:30</text>
+<circle cx="145" cy="464" r="8" fill="#137c6b" stroke="#fff" stroke-width="3"/>
+<rect x="173" y="420" width="476" height="91" rx="12" fill="#16364f" stroke="none" stroke-width="1.7"/>
+<text class="body white" x="194" y="457" text-anchor="start">对比旧规则与候选</text>
+<text class="note muted" x="194" y="490" text-anchor="start">同一批样本，检查误判、越界与回读</text>
+<path d="M411 511V534H183V553" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M411 534H497V553" fill="none" stroke="#476778" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="29" y="554" width="308" height="80" rx="12" fill="#e5f6ef" stroke="#b8dfd4" stroke-width="1.7"/>
+<text class="cap" x="183" y="587" text-anchor="middle">证据充分且有改进</text>
+<text class="note" x="183" y="617" text-anchor="middle">提交候选，按项目规则评审</text>
+<rect x="351" y="554" width="298" height="80" rx="12" fill="#fff3dd" stroke="#efd7ac" stroke-width="1.7"/>
+<text class="cap amber" x="500" y="587" text-anchor="middle">缺前置或出现退化</text>
+<text class="note" x="500" y="617" text-anchor="middle">保持原规则，标出缺口</text>
+<rect x="29" y="660" width="620" height="89" rx="12" fill="#f5f6f8" stroke="#dae3ea" stroke-width="1.7"/>
+<text class="body" x="52" y="697" text-anchor="start">独立巡检 · 每 10 分钟</text>
+<text class="note" x="52" y="730" text-anchor="start">固定脚本直接取数。采集失败时，不能报告一切正常。</text>
+</svg>

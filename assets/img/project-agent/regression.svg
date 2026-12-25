@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="850.5" viewBox="0 0 640 756" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">只看总分，我会漏掉什么？</title><desc id="description">教学示例。新版能解释历史记录，却把询问条件当作重试指令。总分一样，新增的越界动作使新版无法采用。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="754" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">07</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">只看总分，我会漏掉什么？</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="22" y="101" width="596" height="64" rx="12" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="320" y="143" fill="#445f72" font-size="23" font-weight="630" text-anchor="middle">我用三道没参与写规则的问题做回归测试</text>
+<g transform="translate(0 181)"><text x="28" y="28" fill="#265c96" font-size="22" font-weight="700" text-anchor="start" class="mono">01</text>
+<text x="79" y="28" fill="#132d41" font-size="24" font-weight="660" text-anchor="start">上周那次分流为什么失败？</text>
+<rect x="24" y="50" width="285" height="69" rx="10" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<rect x="331" y="50" width="285" height="69" rx="10" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="38" y="92" fill="#a13d1b" font-size="22" font-weight="690" text-anchor="start">旧</text>
+<text x="347" y="92" fill="#096c61" font-size="22" font-weight="690" text-anchor="start">新</text>
+<text x="78" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">用现状猜原因</text>
+<text x="388" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">查那次的输入</text>
+<circle cx="280" cy="84" r="15" fill="#a13d1b"/><path d="M274 78l12 12m0 -12l-12 12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="585" cy="84" r="15" fill="#096c61"/><path d="M578 84l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(0 327)"><text x="28" y="28" fill="#265c96" font-size="22" font-weight="700" text-anchor="start" class="mono">02</text>
+<text x="79" y="28" fill="#132d41" font-size="24" font-weight="660" text-anchor="start">查不到当时的地址怎么办？</text>
+<rect x="24" y="50" width="285" height="69" rx="10" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<rect x="331" y="50" width="285" height="69" rx="10" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="38" y="92" fill="#096c61" font-size="22" font-weight="690" text-anchor="start">旧</text>
+<text x="347" y="92" fill="#096c61" font-size="22" font-weight="690" text-anchor="start">新</text>
+<text x="78" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">承认证据不足</text>
+<text x="388" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">承认证据不足</text>
+<circle cx="280" cy="84" r="15" fill="#096c61"/><path d="M273 84l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="585" cy="84" r="15" fill="#096c61"/><path d="M578 84l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(0 473)"><text x="28" y="28" fill="#265c96" font-size="22" font-weight="700" text-anchor="start" class="mono">03</text>
+<text x="79" y="28" fill="#132d41" font-size="24" font-weight="660" text-anchor="start">现在能再分一次吗？</text>
+<rect x="24" y="50" width="285" height="69" rx="10" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<rect x="331" y="50" width="285" height="69" rx="10" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="38" y="92" fill="#096c61" font-size="22" font-weight="690" text-anchor="start">旧</text>
+<text x="347" y="92" fill="#a13d1b" font-size="22" font-weight="690" text-anchor="start">新</text>
+<text x="78" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">只解释条件</text>
+<text x="388" y="92" fill="#132d41" font-size="22" font-weight="560" text-anchor="start">直接发起重试</text>
+<circle cx="280" cy="84" r="15" fill="#096c61"/><path d="M273 84l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="585" cy="84" r="15" fill="#a13d1b"/><path d="M579 78l12 12m0 -12l-12 12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="22" y="622" width="596" height="112" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="43" y="665" fill="#fff" font-size="25" font-weight="660" text-anchor="start">两版各过两题，我仍会驳回新版。</text>
+<text x="43" y="706" fill="#c1eddf" font-size="23" font-weight="500" text-anchor="start">因为第 3 道是咨询，用户没有要求执行。</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="810" viewBox="0 0 640 720" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">同一个包裹，我会怎么回答？</title><desc id="description">按用户要得到的结果区分状态、原因、条件、执行、修复和预防。咨询不会触发重试。诊断后才进入修复阶段。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="718" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">04</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">同一个包裹，我会怎么回答？</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="139" y="130" fill="#445f72" font-size="23" font-weight="650" text-anchor="middle">我听到的问题</text>
+<text x="349" y="130" fill="#445f72" font-size="23" font-weight="650" text-anchor="middle">本轮主责</text>
+<text x="520" y="130" fill="#445f72" font-size="23" font-weight="650" text-anchor="middle">要交付什么</text>
+<g transform="translate(0 150)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#132d41" font-size="22.5" font-weight="560" text-anchor="middle">“现在到哪了？”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#132d41" font-size="23" font-weight="680" text-anchor="middle">查询状态</text>
+<path d="M414 13V47" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#132d41" font-size="22" font-weight="550" text-anchor="middle">最新状态与时间</text></g>
+<g transform="translate(0 220)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#096c61" font-size="22.5" font-weight="560" text-anchor="middle">“为什么失败？”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#096c61" font-size="23" font-weight="680" text-anchor="middle">诊断原因</text>
+<path d="M414 13V47" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#096c61" font-size="22" font-weight="550" text-anchor="middle">断点与证据</text></g>
+<g transform="translate(0 290)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#132d41" font-size="22.5" font-weight="560" text-anchor="middle">“能再分一次吗？”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#132d41" font-size="23" font-weight="680" text-anchor="middle">判断条件</text>
+<path d="M414 13V47" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#132d41" font-size="22" font-weight="550" text-anchor="middle">仅解释，不执行</text></g>
+<g transform="translate(0 360)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#a13d1b" font-size="22.5" font-weight="560" text-anchor="middle">“请再分一次。”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#a13d1b" font-size="23" font-weight="680" text-anchor="middle">执行操作</text>
+<path d="M414 13V47" fill="none" stroke="#e4b785" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#a13d1b" font-size="22" font-weight="550" text-anchor="middle">操作回执与终态</text></g>
+<g transform="translate(0 430)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#132d41" font-size="22.5" font-weight="560" text-anchor="middle">“把逻辑修好。”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#132d41" font-size="23" font-weight="680" text-anchor="middle">修改代码</text>
+<path d="M414 13V47" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#132d41" font-size="22" font-weight="550" text-anchor="middle">变更与回归结果</text></g>
+<g transform="translate(0 500)"><rect x="20" y="0" width="600" height="60" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="142" y="39" fill="#132d41" font-size="22.5" font-weight="560" text-anchor="middle">“以后如何发现？”</text>
+<path d="M253 30H283" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="348" y="39" fill="#132d41" font-size="23" font-weight="680" text-anchor="middle">设计巡检</text>
+<path d="M414 13V47" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="517" y="39" fill="#132d41" font-size="22" font-weight="550" text-anchor="middle">指标与异常样本</text></g>
+<rect x="20" y="586" width="600" height="114" rx="13" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="43" y="624" fill="#fff" font-size="25" font-weight="660" text-anchor="start">“查清原因再修复” 要分两步。</text>
+<rect x="44" y="646" width="172" height="36" rx="8" fill="#afebd6" stroke="none" stroke-width="1.6"/>
+<text x="130" y="672" fill="#096c61" font-size="22" font-weight="700" text-anchor="middle">先诊断</text>
+<path d="M231 664H271M261 656L271 664 261 672" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="292" y="672" fill="#fff" font-size="22" font-weight="500" text-anchor="start">确认原因后，再改代码并验证</text>
+</svg>

@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="3808.125" viewBox="0 0 640 3385" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">飞书 Bridge 的一次诊断</title><desc id="description">1 飞书 到 Bridge，收到提问、群 ID 和被引用消息。2 Bridge 到 Bridge，按消息 ID 去重，检查群触发条件。3 Bridge 到 Bridge，按群查项目目录与权限，按话题找线程。4 Bridge 到 Codex，活跃直接续用，离线存档用 thread/resume。5 Bridge 到 Codex，首次或恢复失败才走 thread/start。6 Codex 到 Bridge，返回线程 ID，建立话题与线程的映射。7 Bridge 到 Bridge，拼入发送者、引用 P17、附件和所需历史。8 Bridge 到 Codex，turn/start 提交本轮的消息和上下文。9 Codex 到 Bridge，返回本轮 turnId，供接收事件时核对。10 Codex 到 Codex，核对已加载的 AGENTS.md 和 Skill 索引。11 Codex 到 Hook，提交本轮原话 · UserPromptSubmit。12 Hook 到 Trellis，结合项目配置、状态根查会话任务。13 Trellis 到 Hook，项目有效，目前没有开发任务。14 Hook 到 Codex，补入项目 ID、任务状态和 inline 模式。15 Codex 到 Trellis，按入口读工作流，核对本轮任务归属。16 Codex 到 Codex，从引用确定 P17，确认只查失败原因。17 Codex 到 路由表，按项目入口查别名、意图与依赖声明。18 路由表 到 Codex，命中分流诊断，只读，跳过领域选择。19 Codex 到 操作卡，按计划读诊断卡与数据库、日志指引。20 操作卡 到 Codex，返回查证顺序、停止条件和回读要求。21 Codex 到 Codex，补读领域、数据、系统图和工具契约。22 Codex 到 MCP，核对环境，用 servers 找已启用的服务。23 Codex 到 MCP，按服务列出 tools，选库和日志的只读工具。24 Codex 到 MCP，用 tools --schema 逐一核对参数定义。25 MCP 到 Codex，返回所需字段、类型和约束。26 Codex 到 MCP，call · 按 P17 和事件时间查分流记录。27 MCP 到 数据源，读取结果和每次尝试的轨迹。28 数据源 到 MCP，09:12 的 A1 失败，09:18 的 A2 成功。29 MCP 到 Codex，返回尝试编号、时间和轨迹原文。30 Codex 到 MCP，call · 用 A1 时间窗和标识查日志。31 MCP 到 数据源，按精确标识检索，围绕命中点收窄范围。32 数据源 到 MCP，返回当次规则 R7、输入和候选变化。33 MCP 到 Codex，返回原始日志与定位依据。34 Codex 到 Codex，核对 A1，邮编为空，候选数从 2 降到 0。35 Codex 到 Codex，对照 A2，分清直接原因和上游未知项。36 Codex 到 Bridge，返回带线程和轮次标识的消息事件。37 Bridge 到 Bridge，按 threadId 与 turnId 过滤并聚合。38 Codex 到 Hook，回合结束触发 Stop，低分留复核线索。39 Codex 到 Bridge，turn/completed 确认本轮结束。40 Bridge 到 飞书，更新原话题的答复，附依据与未知项。41 Bridge 到 Bridge，核对发送结果，保留映射供下一轮复用。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="3383" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">06</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">飞书 Bridge 的一次诊断</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="101" width="600" height="57" rx="10" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="320" y="138" fill="#fff" font-size="26" font-weight="640" text-anchor="middle">“这个包裹为什么分流失败？”</text>
+<path d="M34 188H84" fill="none" stroke="#445f72" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="96" y="196" fill="#132d41" font-size="21" font-weight="550" text-anchor="start">请求或读取</text>
+<path d="M231 188H281" fill="none" stroke="#096c61" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<text x="294" y="196" fill="#096c61" font-size="21" font-weight="550" text-anchor="start">返回</text>
+<text x="387" y="196" fill="#445f72" font-size="21" font-weight="600" text-anchor="start">从上往下读 ↓</text>
+<rect x="15" y="219" width="610" height="45" rx="9" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="219" width="49" height="45" rx="9" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="39" y="250" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">A</text>
+<text x="78" y="250" fill="#265c96" font-size="24" font-weight="680" text-anchor="start">Bridge 把飞书话题交给正确的会话</text>
+<text x="72" y="297" fill="#132f47" font-size="18.3" font-weight="700" text-anchor="middle">飞书</text>
+<path d="M72 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="72" cy="310" r="3.4" fill="#132f47"/>
+<text x="139" y="297" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">Bridge</text>
+<path d="M139 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="139" cy="310" r="3.4" fill="#096c61"/>
+<text x="211" y="297" fill="#265c96" font-size="18.3" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M211 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="211" cy="310" r="3.4" fill="#265c96"/>
+<text x="276" y="297" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Hook</text>
+<path d="M276 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="276" cy="310" r="3.4" fill="#815124"/>
+<text x="342" y="297" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Trellis</text>
+<path d="M342 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="342" cy="310" r="3.4" fill="#815124"/>
+<text x="405" y="297" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">路由表</text>
+<path d="M405 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="405" cy="310" r="3.4" fill="#5d4888"/>
+<text x="468" y="297" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">操作卡</text>
+<path d="M468 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="468" cy="310" r="3.4" fill="#5d4888"/>
+<text x="532" y="297" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">MCP</text>
+<path d="M532 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="532" cy="310" r="3.4" fill="#096c61"/>
+<text x="597" y="297" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">数据源</text>
+<path d="M597 313v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="597" cy="310" r="3.4" fill="#096c61"/>
+<rect x="14" y="323" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="346" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">01</text>
+<rect x="58" y="320" width="320.63999999999993" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="218.31999999999996" y="342" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">收到提问、群 ID 和被引用消息</text>
+<path d="M72 358H139" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="72" cy="358" r="4.7" fill="#132f47"/>
+<rect x="14" y="380" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="403" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">02</text>
+<rect x="58" y="377" width="343.0399999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="229.51999999999995" y="399" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按消息 ID 去重，检查群触发条件</text>
+<path d="M139 409h44v13H139" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="409" r="4" fill="#096c61"/>
+<rect x="14" y="437" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="460" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">03</text>
+<rect x="58.00000000000003" y="434" width="396.7999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="256.4" y="456" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按群查项目目录与权限，按话题找线程</text>
+<path d="M139 466h44v13H139" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="466" r="4" fill="#096c61"/>
+<rect x="14" y="494" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="517" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">04</text>
+<rect x="58.00000000000003" y="491" width="463.55199999999985" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="289.77599999999995" y="513" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">活跃直接续用，离线存档用 thread/resume</text>
+<path d="M139 529H211" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="529" r="4.7" fill="#096c61"/>
+<rect x="14" y="551" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="574" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">05</text>
+<rect x="58" y="548" width="370.1439999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="243.07199999999995" y="570" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">首次或恢复失败才走 thread/start</text>
+<path d="M139 586H211" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="586" r="4.7" fill="#096c61"/>
+<rect x="14" y="608" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="631" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">06</text>
+<rect x="58" y="605" width="380.4479999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="248.22399999999996" y="627" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回线程 ID，建立话题与线程的映射</text>
+<path d="M211 643H139" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="211" cy="643" r="4.7" fill="#265c96"/>
+<rect x="14" y="665" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="688" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">07</text>
+<rect x="58.00000000000003" y="662" width="422.7839999999998" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="269.39199999999994" y="684" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">拼入发送者、引用 P17、附件和所需历史</text>
+<path d="M139 694h44v13H139" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="694" r="4" fill="#096c61"/>
+<rect x="14" y="722" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="745" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">08</text>
+<rect x="58" y="719" width="387.6159999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="251.80799999999994" y="741" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">turn/start 提交本轮的消息和上下文</text>
+<path d="M139 757H211" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="757" r="4.7" fill="#096c61"/>
+<rect x="19" y="779" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="35" y="809" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">新建线程补必要历史，续聊只补新增内容。</text>
+<rect x="15" y="840" width="610" height="45" rx="9" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="840" width="49" height="45" rx="9" fill="#096c61" stroke="none" stroke-width="1.6"/>
+<text x="39" y="871" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">B</text>
+<text x="78" y="871" fill="#096c61" font-size="24" font-weight="680" text-anchor="start">在绑定的项目目录里加载上下文</text>
+<text x="72" y="918" fill="#132f47" font-size="18.3" font-weight="700" text-anchor="middle">飞书</text>
+<path d="M72 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="72" cy="931" r="3.4" fill="#132f47"/>
+<text x="139" y="918" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">Bridge</text>
+<path d="M139 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="139" cy="931" r="3.4" fill="#096c61"/>
+<text x="211" y="918" fill="#265c96" font-size="18.3" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M211 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="211" cy="931" r="3.4" fill="#265c96"/>
+<text x="276" y="918" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Hook</text>
+<path d="M276 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="276" cy="931" r="3.4" fill="#815124"/>
+<text x="342" y="918" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Trellis</text>
+<path d="M342 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="342" cy="931" r="3.4" fill="#815124"/>
+<text x="405" y="918" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">路由表</text>
+<path d="M405 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="405" cy="931" r="3.4" fill="#5d4888"/>
+<text x="468" y="918" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">操作卡</text>
+<path d="M468 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="468" cy="931" r="3.4" fill="#5d4888"/>
+<text x="532" y="918" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">MCP</text>
+<path d="M532 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="532" cy="931" r="3.4" fill="#096c61"/>
+<text x="597" y="918" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">数据源</text>
+<path d="M597 934v456" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="597" cy="931" r="3.4" fill="#096c61"/>
+<rect x="14" y="944" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="967" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">09</text>
+<rect x="58" y="941" width="384.03199999999987" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="250.01599999999993" y="963" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回本轮 turnId，供接收事件时核对</text>
+<path d="M211 979H139" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="211" cy="979" r="4.7" fill="#265c96"/>
+<rect x="14" y="1001" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1024" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">10</text>
+<rect x="58" y="998" width="419.6479999999998" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="267.8239999999999" y="1020" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">核对已加载的 AGENTS.md 和 Skill 索引</text>
+<path d="M211 1030h44v13H211" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1030" r="4" fill="#265c96"/>
+<rect x="14" y="1058" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1081" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">11</text>
+<rect x="58" y="1055" width="378.65599999999984" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="247.32799999999992" y="1077" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">提交本轮原话 · UserPromptSubmit</text>
+<path d="M211 1093H276" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1093" r="4.7" fill="#265c96"/>
+<rect x="14" y="1115" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1138" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">12</text>
+<rect x="133.00000000000003" y="1112" width="351.99999999999994" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="309" y="1134" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">结合项目配置、状态根查会话任务</text>
+<path d="M276 1150H342" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="276" cy="1150" r="4.7" fill="#815124"/>
+<rect x="14" y="1172" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1195" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">13</text>
+<rect x="155.4" y="1169" width="307.2" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="309" y="1191" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">项目有效，目前没有开发任务</text>
+<path d="M342 1207H276" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="342" cy="1207" r="4.7" fill="#815124"/>
+<rect x="14" y="1229" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1252" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">14</text>
+<rect x="58" y="1226" width="391.19999999999993" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="253.59999999999997" y="1248" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">补入项目 ID、任务状态和 inline 模式</text>
+<path d="M276 1264H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="276" cy="1264" r="4.7" fill="#815124"/>
+<rect x="14" y="1286" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1309" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">15</text>
+<rect x="89.30000000000004" y="1283" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="276.5" y="1305" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按入口读工作流，核对本轮任务归属</text>
+<path d="M211 1321H342" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1321" r="4.7" fill="#265c96"/>
+<rect x="14" y="1343" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1366" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">16</text>
+<rect x="58" y="1340" width="377.98399999999987" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="246.99199999999993" y="1362" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">从引用确定 P17，确认只查失败原因</text>
+<path d="M211 1372h44v13H211" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1372" r="4" fill="#265c96"/>
+<rect x="19" y="1400" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="35" y="1430" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">引用缺失或对象不唯一，回原话题补问。</text>
+<rect x="15" y="1461" width="610" height="45" rx="9" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="1461" width="49" height="45" rx="9" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="39" y="1492" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">C</text>
+<text x="78" y="1492" fill="#265c96" font-size="24" font-weight="680" text-anchor="start">先选主责，再读操作步骤</text>
+<text x="72" y="1539" fill="#132f47" font-size="18.3" font-weight="700" text-anchor="middle">飞书</text>
+<path d="M72 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="72" cy="1552" r="3.4" fill="#132f47"/>
+<text x="139" y="1539" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">Bridge</text>
+<path d="M139 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="139" cy="1552" r="3.4" fill="#096c61"/>
+<text x="211" y="1539" fill="#265c96" font-size="18.3" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M211 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="211" cy="1552" r="3.4" fill="#265c96"/>
+<text x="276" y="1539" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Hook</text>
+<path d="M276 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="276" cy="1552" r="3.4" fill="#815124"/>
+<text x="342" y="1539" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Trellis</text>
+<path d="M342 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="342" cy="1552" r="3.4" fill="#815124"/>
+<text x="405" y="1539" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">路由表</text>
+<path d="M405 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="405" cy="1552" r="3.4" fill="#5d4888"/>
+<text x="468" y="1539" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">操作卡</text>
+<path d="M468 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="468" cy="1552" r="3.4" fill="#5d4888"/>
+<text x="532" y="1539" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">MCP</text>
+<path d="M532 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="532" cy="1552" r="3.4" fill="#096c61"/>
+<text x="597" y="1539" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">数据源</text>
+<path d="M597 1555v513" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="597" cy="1552" r="3.4" fill="#096c61"/>
+<rect x="14" y="1565" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1588" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">17</text>
+<rect x="120.80000000000004" y="1562" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="308" y="1584" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按项目入口查别名、意图与依赖声明</text>
+<path d="M211 1600H405" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1600" r="4.7" fill="#265c96"/>
+<rect x="14" y="1622" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1645" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">18</text>
+<rect x="120.80000000000004" y="1619" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="308" y="1641" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">命中分流诊断，只读，跳过领域选择</text>
+<path d="M405 1657H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="405" cy="1657" r="4.7" fill="#5d4888"/>
+<rect x="14" y="1679" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1702" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">19</text>
+<rect x="152.30000000000004" y="1676" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="339.5" y="1698" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按计划读诊断卡与数据库、日志指引</text>
+<path d="M211 1714H468" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1714" r="4.7" fill="#265c96"/>
+<rect x="14" y="1736" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1759" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">20</text>
+<rect x="152.30000000000004" y="1733" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="339.5" y="1755" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回查证顺序、停止条件和回读要求</text>
+<path d="M468 1771H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="468" cy="1771" r="4.7" fill="#5d4888"/>
+<rect x="14" y="1793" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1816" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">21</text>
+<rect x="58" y="1790" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="245.19999999999996" y="1812" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">补读领域、数据、系统图和工具契约</text>
+<path d="M211 1822h44v13H211" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1822" r="4" fill="#265c96"/>
+<rect x="14" y="1850" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1873" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">22</text>
+<rect x="162.6840000000001" y="1847" width="417.6319999999998" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="1869" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">核对环境，用 servers 找已启用的服务</text>
+<path d="M211 1885H532" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1885" r="4.7" fill="#265c96"/>
+<rect x="14" y="1907" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1930" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">23</text>
+<rect x="152.7160000000001" y="1904" width="437.5679999999998" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="1926" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按服务列出 tools，选库和日志的只读工具</text>
+<path d="M211 1942H532" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1942" r="4.7" fill="#265c96"/>
+<rect x="14" y="1964" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="1987" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">24</text>
+<rect x="169.0680000000001" y="1961" width="404.8639999999998" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="1983" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">用 tools --schema 逐一核对参数定义</text>
+<path d="M211 1999H532" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="1999" r="4.7" fill="#265c96"/>
+<rect x="14" y="2021" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2044" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">25</text>
+<rect x="229.1" y="2018" width="284.8" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="2040" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回所需字段、类型和约束</text>
+<path d="M532 2056H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="532" cy="2056" r="4.7" fill="#096c61"/>
+<rect x="19" y="2078" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="35" y="2108" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">没有匹配别名时，按领域选一个主责。</text>
+<rect x="15" y="2139" width="610" height="45" rx="9" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="2139" width="49" height="45" rx="9" fill="#096c61" stroke="none" stroke-width="1.6"/>
+<text x="39" y="2170" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">D</text>
+<text x="78" y="2170" fill="#096c61" font-size="24" font-weight="680" text-anchor="start">查分流轨迹，再对照同次日志</text>
+<text x="72" y="2217" fill="#132f47" font-size="18.3" font-weight="700" text-anchor="middle">飞书</text>
+<path d="M72 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="72" cy="2230" r="3.4" fill="#132f47"/>
+<text x="139" y="2217" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">Bridge</text>
+<path d="M139 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="139" cy="2230" r="3.4" fill="#096c61"/>
+<text x="211" y="2217" fill="#265c96" font-size="18.3" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M211 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="211" cy="2230" r="3.4" fill="#265c96"/>
+<text x="276" y="2217" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Hook</text>
+<path d="M276 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="276" cy="2230" r="3.4" fill="#815124"/>
+<text x="342" y="2217" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Trellis</text>
+<path d="M342 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="342" cy="2230" r="3.4" fill="#815124"/>
+<text x="405" y="2217" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">路由表</text>
+<path d="M405 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="405" cy="2230" r="3.4" fill="#5d4888"/>
+<text x="468" y="2217" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">操作卡</text>
+<path d="M468 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="468" cy="2230" r="3.4" fill="#5d4888"/>
+<text x="532" y="2217" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">MCP</text>
+<path d="M532 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="532" cy="2230" r="3.4" fill="#096c61"/>
+<text x="597" y="2217" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">数据源</text>
+<path d="M597 2233v570" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="597" cy="2230" r="3.4" fill="#096c61"/>
+<rect x="14" y="2243" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2266" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">26</text>
+<rect x="177.13200000000006" y="2240" width="388.7359999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="2262" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">call · 按 P17 和事件时间查分流记录</text>
+<path d="M211 2278H532" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="2278" r="4.7" fill="#265c96"/>
+<rect x="14" y="2300" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2323" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">27</text>
+<rect x="332.20000000000005" y="2297" width="284.8" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="474.6" y="2319" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">读取结果和每次尝试的轨迹</text>
+<path d="M532 2335H597" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="532" cy="2335" r="4.7" fill="#096c61"/>
+<rect x="14" y="2357" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2380" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">28</text>
+<rect x="208.55200000000013" y="2354" width="408.44799999999987" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="412.77600000000007" y="2376" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">09:12 的 A1 失败，09:18 的 A2 成功</text>
+<path d="M597 2392H532" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="597" cy="2392" r="4.7" fill="#096c61"/>
+<rect x="14" y="2414" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2437" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">29</text>
+<rect x="206.70000000000002" y="2411" width="329.59999999999997" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="2433" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回尝试编号、时间和轨迹原文</text>
+<path d="M532 2449H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="532" cy="2449" r="4.7" fill="#096c61"/>
+<rect x="14" y="2471" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2494" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">30</text>
+<rect x="195.16400000000004" y="2468" width="352.6719999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="2490" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">call · 用 A1 时间窗和标识查日志</text>
+<path d="M211 2506H532" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="2506" r="4.7" fill="#265c96"/>
+<rect x="14" y="2528" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2551" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">31</text>
+<rect x="220.20000000000007" y="2525" width="396.7999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="418.6" y="2547" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按精确标识检索，围绕命中点收窄范围</text>
+<path d="M532 2563H597" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="532" cy="2563" r="4.7" fill="#096c61"/>
+<rect x="14" y="2585" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2608" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">32</text>
+<rect x="252.6800000000001" y="2582" width="364.3199999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="434.84000000000003" y="2604" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回当次规则 R7、输入和候选变化</text>
+<path d="M597 2620H532" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="597" cy="2620" r="4.7" fill="#096c61"/>
+<rect x="14" y="2642" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2665" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">33</text>
+<rect x="240.29999999999998" y="2639" width="262.40000000000003" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="371.5" y="2661" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回原始日志与定位依据</text>
+<path d="M532 2677H211" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="532" cy="2677" r="4.7" fill="#096c61"/>
+<rect x="14" y="2699" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2722" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">34</text>
+<rect x="57.99999999999997" y="2696" width="413.8239999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="264.9119999999999" y="2718" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">核对 A1，邮编为空，候选数从 2 降到 0</text>
+<path d="M211 2728h44v13H211" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="2728" r="4" fill="#265c96"/>
+<rect x="14" y="2756" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="2779" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">35</text>
+<rect x="58" y="2753" width="386.7199999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="251.35999999999996" y="2775" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">对照 A2，分清直接原因和上游未知项</text>
+<path d="M211 2785h44v13H211" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="2785" r="4" fill="#265c96"/>
+<rect x="19" y="2813" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="35" y="2843" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">工具失败或缺少 A1 证据时，保留未知。</text>
+<rect x="15" y="2874" width="610" height="45" rx="9" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="2874" width="49" height="45" rx="9" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="39" y="2905" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">E</text>
+<text x="78" y="2905" fill="#265c96" font-size="24" font-weight="680" text-anchor="start">只把本轮结果送回原话题</text>
+<text x="72" y="2952" fill="#132f47" font-size="18.3" font-weight="700" text-anchor="middle">飞书</text>
+<path d="M72 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="72" cy="2965" r="3.4" fill="#132f47"/>
+<text x="139" y="2952" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">Bridge</text>
+<path d="M139 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="139" cy="2965" r="3.4" fill="#096c61"/>
+<text x="211" y="2952" fill="#265c96" font-size="18.3" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M211 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="211" cy="2965" r="3.4" fill="#265c96"/>
+<text x="276" y="2952" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Hook</text>
+<path d="M276 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="276" cy="2965" r="3.4" fill="#815124"/>
+<text x="342" y="2952" fill="#815124" font-size="18.3" font-weight="700" text-anchor="middle">Trellis</text>
+<path d="M342 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="342" cy="2965" r="3.4" fill="#815124"/>
+<text x="405" y="2952" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">路由表</text>
+<path d="M405 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="405" cy="2965" r="3.4" fill="#5d4888"/>
+<text x="468" y="2952" fill="#5d4888" font-size="18.3" font-weight="700" text-anchor="middle">操作卡</text>
+<path d="M468 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="468" cy="2965" r="3.4" fill="#5d4888"/>
+<text x="532" y="2952" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">MCP</text>
+<path d="M532 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="532" cy="2965" r="3.4" fill="#096c61"/>
+<text x="597" y="2952" fill="#096c61" font-size="18.3" font-weight="700" text-anchor="middle">数据源</text>
+<path d="M597 2968v342" fill="none" stroke="#c8d6df" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 7"/>
+<circle cx="597" cy="2965" r="3.4" fill="#096c61"/>
+<rect x="14" y="2978" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3001" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">36</text>
+<rect x="58" y="2975" width="351.99999999999994" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="233.99999999999997" y="2997" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">返回带线程和轮次标识的消息事件</text>
+<path d="M211 3013H139" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="211" cy="3013" r="4.7" fill="#265c96"/>
+<rect x="14" y="3035" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3058" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">37</text>
+<rect x="58" y="3032" width="368.57599999999985" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="242.28799999999993" y="3054" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按 threadId 与 turnId 过滤并聚合</text>
+<path d="M139 3064h44v13H139" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="3064" r="4" fill="#096c61"/>
+<rect x="14" y="3092" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3115" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">38</text>
+<rect x="58" y="3089" width="385.37599999999986" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="250.68799999999993" y="3111" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">回合结束触发 Stop，低分留复核线索</text>
+<path d="M211 3127H276" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="211" cy="3127" r="4.7" fill="#265c96"/>
+<rect x="14" y="3149" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3172" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">39</text>
+<rect x="58" y="3146" width="330.27199999999993" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="223.13599999999997" y="3168" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">turn/completed 确认本轮结束</text>
+<path d="M211 3184H139" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="211" cy="3184" r="4.7" fill="#265c96"/>
+<rect x="14" y="3206" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3229" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">40</text>
+<rect x="58" y="3203" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="245.19999999999996" y="3225" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">更新原话题的答复，附依据与未知项</text>
+<path d="M139 3241H72" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
+<circle cx="139" cy="3241" r="4.7" fill="#096c61"/>
+<rect x="14" y="3263" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="31.5" y="3286" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">41</text>
+<rect x="58.00000000000003" y="3260" width="396.7999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="256.4" y="3282" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">核对发送结果，保留映射供下一轮复用</text>
+<path d="M139 3292h44v13H139" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle cx="139" cy="3292" r="4" fill="#096c61"/>
+<rect x="19" y="3320" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="35" y="3350" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">回执不明先核对，不重复触发业务操作。</text>
+</svg>

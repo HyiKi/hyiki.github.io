@@ -1,42 +1,80 @@
 ---
 layout: post
-title: "我怎样让 Codex 和飞书共用一个 Agent"
+title: "换个项目，我怎样从零搭出好用的 Agent"
 date: 2026-12-24 17:48:00 +0800
 category: Original
 tags: [AI, Agent, Codex, MCP, Trellis]
-excerpt: "同步命令执行成功，我刚写的 Skill 却消失了。我从这次排查讲起，用七张图拆解一个项目 Agent 怎样读上下文、选 Skill、查证据，又怎样从每天的误判里改进。"
+excerpt: "关掉旧工作区，给我一个陌生仓库和一份 Skill，我能重建多少能力？我用一次包裹分流失败画出两条完整时序，再换成 CSV 导入项目，把接入过程从头跑了一遍。"
 ---
 
 * content
 {:toc}
 
 <style>
-article img[src*="/img/project-agent/"] { display: block; margin: 1.4em auto; }
+article img[src*="/img/project-agent/"] { display: block; margin: 1.35em auto; }
+article details.rebuild { margin: 1em 0 1.3em; padding: .75em 1em; background: #edf4fa; border-radius: 8px; }
+article details.rebuild summary { cursor: pointer; color: #1f5276; font-weight: 600; }
+article details.rebuild[open] summary { margin-bottom: .7em; }
+.page[post] article table { width: 100%; margin: 1.4em 0; line-height: 1.55; border: 0; }
+.page[post] article th { background: #132f47; color: white; border: 0; }
+.page[post] article th, .page[post] article td { padding: .64em .6em; vertical-align: top; }
+.page[post] article tbody tr:nth-child(even) { background: #e5f2f0; }
 @media (max-width: 768px) {
   .page[post] > .left > h1 { padding-right: 32px; text-wrap: balance; }
 }
 </style>
 
-为了下次接手陌生项目能快一点，我写了一个 Skill。准备把它收进技能库时，我在临时目录里试跑了每周的同步脚本。
+如果明天换个项目，旧会话、业务规则、数据库和群聊都留在原地，我还能带走什么？
 
-**命令成功了，我刚放进仓库的文件却没了。**
+我把接手项目的方法写成了 `bootstrap-project-agent`，拿它做了一次迁移实验。从查包裹分流换到查 CSV 导入，代码和数据全变了，问题却很像。**最新一次明明成功了，第一次为什么失败？**
 
-## 同步成功，文件怎么没了
+我的验收标准是，关掉搭建时的对话，换个新会话，Agent 依然知道该查哪次记录、缺什么证据，也不会替我重试。
 
-我平时在源目录写 Skill，每周同步到 Git 仓库里留一份镜像。这回我直接把新文件放进了镜像。我想知道，换个目录，结果会变吗？
+## 一份 Skill 怎样落到新仓库
 
-我做了两组实验。同步前，两个镜像里都有 `SKILL.md`。唯一的差别是 B 组的源目录里也有一份。
+我把整个 Skill 目录带走，保留说明、脚本、模板和参考资料。在项目根打开 Codex，第一次用它搭建，以后直接走新项目自己的入口。
 
-[![A 组源目录缺少文件，同步后镜像中的文件消失。B 组源目录有文件，同步后文件保留。两组退出码都是零。](/assets/img/project-agent/sync-experiment.svg)](/assets/img/project-agent/sync-experiment.svg)
+[![我用搭建 Skill 生成项目入口、术语、地图、操作卡和测试。日常两个入口共用项目流程，定时复盘再把经验送回项目。](/assets/img/project-agent/architecture.svg?v=3)](/assets/img/project-agent/architecture.svg?v=3)
 
-脚本里的 `--delete` 会移除镜像独有的文件。这就解释了两个相同的退出码。**对 A 组来说，删掉文件正是同步成功的条件。**
+<details class="rebuild" markdown="1">
+<summary>展开我在新项目里使用的第一条提示词</summary>
 
-我把 Skill 放回源目录，让 Codex 的入口指向它，再核对同步后的镜像，文件保住了。
+```text
+请使用 $bootstrap-project-agent 接入当前项目。
+先读已有规则、文档、代码、测试和未提交的修改，确认项目根。
+找一个有人验收的真实流程，对照一件成功样本和一件异常样本。
+画系统、执行、领域、数据、变更和风险六张图，标明证据和反例。
+设计项目路由、主责 Skill、必要依赖及相似问法的回归测试。
+接入 Trellis 和 Hook，梳理 Codex、飞书 Bridge、MCP、
+定时任务、会话记忆和持续改进所需的项目文件与宿主配置。
+先预览差异，保留原规则和已有改动，实际创建本地文件并离线验证。
+最后用一个真实问题演示取证、验证和经验沉淀，列出未接通的环节。
+缺证据就标明，模拟和实测分开。不要连生产、替我信任 Hook、
+发消息或注册真实定时任务。给出下次新会话可直接问的第一句话。
+```
 
-<details markdown="1" style="margin: 1em 0; padding: 0.8em 1em; background: #edf4fa; border-radius: 8px;">
-<summary style="cursor: pointer; color: #1f5276; font-weight: 600;">展开实验代码，在临时目录复现这两组结果</summary>
+这是我自己整理的 Skill。没有安装时，可以把第一行换成“先只读盘点当前项目，按下面的目标给我接入方案”，从一条流程开始。
 
-需要 Bash 和 `rsync`。整段一起执行，所有读写都在新建的临时目录中完成。
+</details>
+
+我先用 `inventory` 盘点仓库，分清项目根、改代码的 worktree 和任务目录。每个项目有独立身份和记忆空间。
+
+全新项目先预览并接入兼容的 Trellis。已有 Trellis 或 Hook，我在仓库外生成候选再比对。接着用 `draft` 起草，填入业务证据和路由，`plan` 看差异，`apply` 只新增文件。原有入口逐项合并。
+
+## 我先找一件能复现的失败
+
+收录这个 Skill 时，每周的同步脚本返回了 0，刚放进仓库的文件却没了。
+
+我在临时目录做了两组实验。两个 Git 仓库镜像里都有文件，只有 B 组的源目录也有一份。
+
+[![A、B 的镜像原来都有文件。A 的源目录没有文件，同步后镜像丢失。B 的源目录有文件，同步后保留。两组都返回 0。](/assets/img/project-agent/sync-experiment.svg?v=3)](/assets/img/project-agent/sync-experiment.svg?v=3)
+
+`--delete` 会移除镜像独有的文件。**对 A 组来说，删掉文件正是同步成功的条件。** 我把 Skill 放回源目录，让 Codex 指向它，再核对镜像。
+
+<details class="rebuild" markdown="1">
+<summary>展开可复现的 Bash 对照实验</summary>
+
+需要 `rsync`。整段运行，文件读写都在新建的临时目录里完成。
 
 ```bash
 (
@@ -61,112 +99,130 @@ article img[src*="/img/project-agent/"] { display: block; margin: 1.4em auto; }
 
 </details>
 
-还有一种“不见了”。文件明明在，Codex 却找不到它。这时我该查加载目录、名称和描述，重跑同步帮不上忙。
+我还会问，**看到什么证据就该换方向？** 文件仍在，Codex 却找不到它，我就该查加载路径、名称和描述。这条反例也要写进操作步骤。
 
-我希望无论在 Codex 里自己查，还是同事在飞书里问，Agent 都能抓住两件事。**两条路径最早在哪里分开？看到什么证据，就该换个方向查？**
+## 我沿一条业务流程画六张地图
 
-## 六张地图帮我找到了什么
+接手陌生业务，我找一线同事走一遍成功和失败的过程，问下游什么情况会退回，再沿着同一对象去看代码、测试和记录。
 
-> 这个包裹为什么分流失败了？
+> 这个包裹为什么分流失败？
 
-我用一组虚构记录还原这次排查。分流就是给包裹选配送渠道。P17 上午报了错，现在页面却显示已经选好了渠道。
+我用虚构的 P17 还原这类问题。分流就是给包裹选配送渠道。现在页面上已有渠道，客服仍然没法向客户解释上午的失败。
 
-接手陌生流程，我会请一线同事带我看一件办成的事和一件卡住的事，再问接手的人，拿到什么才算办完。这次，客服得向客户解释**当时为什么失败**。
+[![我从系统调用、本地复现、领域状态、数据关系、变更与回退、重试风险六个角度追 P17，数据图将包裹号连到每次尝试的输入。](/assets/img/project-agent/six-maps.svg?v=3)](/assets/img/project-agent/six-maps.svg?v=3)
 
-[![六张地图分别追踪服务调用、本地重放、业务状态、数据关联、规则发布和重试风险。数据地图从包裹号追到尝试编号和原始输入。](/assets/img/project-agent/six-maps.svg)](/assets/img/project-agent/six-maps.svg)
+我从一条边画起，比如“包裹 → 发起分流 → 尝试记录”，再标上证据出处、复核人、重查时机和反例。术语写进 `CONTEXT.md`，关系写进 `.agents/maps.json`，由 `agent.py draw` 生成图和证据表。
 
-我先画一条线，从起点经过动作到终点，比如“包裹 P17 → 发起分流 → 留下尝试记录”。我给每条关系标上证据出处、复核人、重查时机和反例。术语写进 `CONTEXT.md`，关系写进 `.agents/maps.json`，供图和证据表共用。
+第四行改变了我的查法。**一个包裹能分流多次。** 查历史失败，我得再往下找一层，拿到尝试编号。
 
-第四行决定了我怎么查。**一个包裹可以分流多次。** 我得先找到报错那次的尝试编号，否则可能读到最近一次。
+## 我从用户要的结果倒推 Skill
 
-## 两个入口怎样认出“这个包裹”
+[![查询状态、解释失败、判断重试条件、执行重试、修改逻辑、设计巡检各有不同的交付结果。查清再修复要分两个阶段。](/assets/img/project-agent/intent-routing.svg)](/assets/img/project-agent/intent-routing.svg)
 
-在工作区，“这个”指我选中的测试记录。在飞书，“这个”藏在同事引用的上一条消息里。我要先让两边都找到 P17。
+我在 `.agents/skills/` 里把每个 Skill 写成操作卡，写明触发条件、输入、步骤、停止点和回读方法。同一阶段只选一张主责卡。问“能再分一次吗”只解释条件，明确要求重试才进入执行流程。
 
-[![工作区按目录和选中记录定位 P17，飞书按群、话题和引用定位。两边核实项目身份、选择诊断 Skill、读取证据，再分别回到原会话。](/assets/img/project-agent/architecture.svg?v=2)](/assets/img/project-agent/architecture.svg?v=2)
+**刚接项目时**，Codex 根据原话识别意图。模板将 `object.why` 分给领域里的 `diagnose`，按 `requires` 先读 `status`。记录解释不通时，才补读项目已声明的代码定位卡。
 
-**在 Codex 工作区**，我从当前目录找到 `AGENTS.md`，再读 `.agents/project.json` 里的项目身份和路由位置。多仓库共用项目规范时，我把项目根、改代码的 worktree 和当前会话的任务目录分开。
+**流程稳定后**，我给高频问法加快捷路径。P17 编号明确，又在问失败原因，直接选“分流诊断”，跳过领域选择。数据库和日志查询都是它的只读步骤。
 
-**在飞书 Bridge**，我用消息 ID 去重，按群找项目，按话题新建或恢复 Codex 线程。Bridge 补上发送者、引用、附件和新增对话，按线程和轮次筛选返回结果，回复原话题。引用里有三个包裹，我就先问清是哪一个。
+<details class="rebuild" markdown="1">
+<summary>展开我怎样核对路由和实际动作</summary>
 
-碰到两边答案不同，我先比对包裹号、项目版本和查询环境。
+模板的 `fast_paths` 默认是空的。我给快捷路径补正例和易混反例，把它映射回同一张主责卡。看不出对象时先补问，不把“包裹号”当作诊断指令。
 
-两个入口共用一套 Trellis 工作流。`.trellis/` 保存规范和任务进度，`.codex/hooks.json` 里的 Hook 把它们接到会话里。
-
-- 提问时，`UserPromptSubmit` 提示项目、当前任务和执行模式。简单查询直接做。
-- 需要修代码时，我把验收条件、方案、验证步骤分别写进 `prd.md`、`design.md`、`implement.md`，中断后能接着做。默认主会话处理，拆分任务时才用 `SubagentStart` 按角色补材料。
-- 回复后，`Stop` 做自评。低分只提醒我回看原始证据。
-
-## “能再分一次吗”该由谁接
-
-面对同一个包裹，我先问自己，**这轮结束时，对方希望拿到什么？**
-
-[![同一包裹有查状态、找原因、判断条件、执行操作、修改代码和设计巡检六种目标。问是否可以重试只解释条件，明确要求重试才进入操作流程。](/assets/img/project-agent/intent-routing.svg)](/assets/img/project-agent/intent-routing.svg)
-
-我把 `.agents/skills/` 里的每个 Skill 写成一张操作卡，注明触发条件、输入、步骤、停止条件和验证方法。每个阶段只选一张卡负责，高频问法走快捷路径也交给同一张卡。
-
-P17 这次要查原因。我在模板里把这个意图记作 `object.why`，由 `diagnose` 负责解释。它先按 `requires` 加载 `status` 核实状态，再读领域、数据和系统图。记录解释不了规则行为时，才请定位代码的 Skill 帮忙。
-
-直接把 `object.why` 传给脚本，只能验证映射。真正考验路由的是把答案藏起来，分别问“能再分一次吗”和“请再分一次”。前一句只要解释条件，发起重试就算错。
-
-## 我把六分钟拆成了三条证据
-
-查文件，本地就够了。查 P17，我需要用 MCP（模型上下文协议）读取业务记录。我用 `.agents/tools.json` 记录每个工具的入参、回读方法和它能证明的事实。
-
-核对环境后，我通过统一入口找服务（`servers`）、列工具（`tools`）、看参数定义（`tools --schema`），再发起只读调用（`call`）。
-
-1. 我用 P17 和报错时间范围查事件，找到两次分流 A1、A2 和一次地址更新。
-2. 再按尝试编号取输入快照、规则版本和返回码，对照地址更新时间。
-
-[![09:12 的 A1 缺邮编，规则 R7 返回 POSTCODE_REQUIRED。09:16 地址更新。09:18 的 A2 有邮编，选中了渠道。](/assets/img/project-agent/attempts.svg)](/assets/img/project-agent/attempts.svg)
-
-我会把能确认的事和还缺的证据一起告诉同事。
-
-> P17 在 09:12 第一次分流时，服务收到的邮编是空的。规则 R7 要求填写邮编，返回了 `POSTCODE_REQUIRED`。09:16 地址更新，09:18 第二次分流已经选到渠道。当前没有再次分流的必要。
->
-> 我还不能确定邮编为什么会空。要分清是提交时就没填，还是传递途中丢了，需要对照第一次提交的原文和服务收到的内容。
-
-缺少 A1 的记录，我只报现状。连接失败，我明确说查询失败。如果用户明确要求重试，提交后却超时，我会先按原请求号查结果，状态不明就停下。
-
-## 我怎样让明天的回答更准
-
-假如今天我把 A2 的地址套到了 A1 上，明天我希望 Agent 记住这条判断。
-
-> 解释历史失败时，先定位失败的那次尝试。缺少当时的输入，不能用最新值补上。
-
-我按证据到齐的时间编排定时任务。这是我写进 `.agents/jobs.json` 的示例日程。
-
-[![每十分钟独立巡检，九点看代码，九点半核对数据，傍晚提取会话错例，晚上做回归，每周复查重复问题。](/assets/img/project-agent/daily.svg?v=2)](/assets/img/project-agent/daily.svg?v=2)
-
-**早上我看项目变了什么。** 代码多了一条校验，我沿着变更图找受影响的 Skill 和测试，再对照数据图核查历史输入。每十分钟的巡检直接跑脚本，取数失败单独报。
-
-**傍晚我看自己答错了什么。** 我合并两边的会话，按项目和线程去重，只读新增的人工对话，跳过自动任务和子任务。保存候选经验后才更新读取位置。单次经过留在任务记录，反复验证的判断才写进规范或 Skill。
-
-**晚上我比较新旧规则。** 我用一组没参与写规则的问题，同时检查回答和工具调用。下面这张模拟成绩单藏着一个容易漏掉的错误。
-
-[![旧版用现状猜历史，新版查对了历史，却在用户只问能否重试时直接发起重试。两版各对两题，我保留了旧版。](/assets/img/project-agent/regression.svg)](/assets/img/project-agent/regression.svg)
-
-两版各答对两题，新版却替人做了决定。我会保留旧版，把第三题加入回归测试，修好后换一批问题复测。每周我再翻一次错例，挑出值得自动巡检的重复问题。
-
-用模拟时钟做离线验收时，我让两个进程争领同一批工作。本地账本按项目、任务、计划窗口和输入版本去重，只有一个进程成功。中途停掉会话扫描，未确认的记录下次还能读到。缺了当天的代码、数据或会话检查结果，晚上的评估就暂停并列出缺口。真实飞书回执和定时唤醒还得分别联调。
-
-## 明天换个项目，我会带走什么
-
-我把画图方法、操作卡模板、路由测试和调度脚本收进了 `bootstrap-project-agent`。到了新项目，我还得重新确认业务口径、数据源和权限，接好 Trellis、Hook、飞书群映射、MCP 凭据和调度时区。
-
-第一天，我只挑一件有人等着结果的事。手边没有这个 Skill，我也能在项目根目录打开 Codex，给它这段话。
-
-```text
-先只读项目规则、代码、测试和当前改动。
-找一件已办成的事和一件失败的事，说明谁验收、怎样才算办成。
-沿同一个业务对象对照两条路径，指出第一处差异和证据。
-把排查写成一张操作卡，说明何时换方向、何时停、怎样验证。
-给出一句看起来相似、却绝不能执行相同操作的问法。
-缺证据就标出来。不要改文件、连生产、发消息或启用定时器。
+```sh
+python3 -B .agents/agent.py plan object.why --via codex
+python3 -B .agents/agent.py plan object.why --via feishu
+python3 -B .agents/host.py eval
 ```
 
-第一周，我用真实问法补齐六张地图和项目专属 Skill。保留原有规则和未提交的修改，在隔离目录模拟两个入口，再逐项联调，最后才考虑启用定时任务。
+前两条验证已选意图对应的 `owner_leaf`、`read`、`maps` 和 `effect`。最后一条导出不带答案的问卷。我另开会话，只给用户原话，再核对实际读了哪些文件、调了哪些工具。在默认底稿里，`service.advice` 没有对应卡，会要求澄清。要稳定回答“能不能重试”，我还要用本项目规则补一张只读咨询卡。
 
-我的验收办法很简单。开一个全新会话，换个说法问它，**“我昨天写的 Skill 又不见了，帮我看看。”**
+</details>
 
-如果它先看文件还在不在，再决定查同步脚本还是加载入口，我就知道，昨天那次排查没有白做。
+## Codex 工作区的完整时序
+{: #codex-sequence}
+
+我选中 P17 的测试记录，问“这个包裹为什么分流失败”。两张图按执行逻辑绘制，假设 Hook 已启用并受信任，MCP 只读工具已接通。点图可放大。
+
+[![工作区完整时序。选中 P17 后触发提问 Hook，Trellis 返回项目与会话状态。选中分流诊断卡，再查 MCP 参数、结果轨迹和当次日志，对照后答复，结束时自评。](/assets/img/project-agent/sequence-codex.svg)](/assets/img/project-agent/sequence-codex.svg)
+
+我按三个时机加载上下文。
+
+1. **提问时**，`AGENTS.md` 指路，`.agents/project.json` 标明身份、生命周期和路由。`UserPromptSubmit` 从 Trellis 读取本会话的任务状态，补入项目和执行模式。
+2. **选路后**，Codex 按诊断卡读领域、数据、系统三张图和相关规则，执行卡上的步骤。
+3. **取证时**，Codex 对照 `.agents/tools.json` 里的来源、参数和回读要求，通过 MCP（模型上下文协议）发现工具、核实参数，再查轨迹和日志。权限由平台判断。
+
+这次直接查。若还要修代码，我才建 Trellis 任务，把验收、设计、验证分别写进 `prd.md`、`design.md`、`implement.md`。默认主会话处理，拆任务才触发 `SubagentStart` 补充角色材料。`Stop` 自评只提供复查线索。
+
+## 飞书 Bridge 的完整时序
+{: #feishu-sequence}
+
+同事在飞书群里引用了上一条写着 P17 的消息，问了同一句话。我用按话题分会话的模式演示。
+
+[![飞书完整时序。Bridge 去重并按群找项目、按话题恢复或新建线程，提交本轮引用。Codex 经过提问 Hook、Trellis、路由、操作卡、MCP 查询与复核，Bridge 按线程与轮次把答案送回原话题。](/assets/img/project-agent/sequence-feishu.svg)](/assets/img/project-agent/sequence-feishu.svg)
+
+我靠三组标识排查串话。**消息 ID** 用来去重，**群和话题** 定位项目目录和 Codex 线程，**线程 ID 与轮次 ID** 把返回事件送回原话题。
+
+续聊只补新增历史，重建线程才补齐必要上下文。首条回复后才拿到话题标识，就在那时补绑。引用里有三个包裹，我先问清是哪一个。
+
+两边答案有出入，我先核对对象、项目版本、查询环境和失败时间，再看两边的路由。
+
+## 我凭哪条记录回答“为什么”
+
+我按失败时间和请求标识对齐轨迹与日志，核实时区、规则版本和输入，再找出**候选渠道第一次变成零**的那一步。
+
+[![模拟记录。09:12 的 A1 缺邮编，规则 R7 拒绝。09:16 地址更新。09:18 的 A2 已有邮编，选中配送渠道。](/assets/img/project-agent/attempts.svg?v=3)](/assets/img/project-agent/attempts.svg?v=3)
+
+> P17 在 09:12 的尝试 A1 中，服务收到的邮编为空。规则 R7 要求邮编，候选从两个降到零，返回 `POSTCODE_REQUIRED`。09:16 地址更新，09:18 的 A2 已选到渠道，无需再分流。
+>
+> 邮编为何为空，还要对照第一次提交的原文和服务收到的内容，才能分清是没填还是传递时丢了。
+
+我会附上记录和日志位置。只有 A2 就只报现状，连接失败就说明没查成。若用户另行要求执行，提交超时先查原请求，状态未知时不重放。
+
+## 我让定时任务接着做什么
+
+我把六类任务按项目时区写进 `.agents/jobs.json`。当晚，我想验证一条经验。**查历史失败，先锁定那次尝试。**
+
+[![每十分钟巡检。九点对照代码，九点半核查数据，傍晚提取会话错例，晚上等前置完成后比较新旧规则，每周检查趋势和缺口。](/assets/img/project-agent/daily.svg?v=3)](/assets/img/project-agent/daily.svg?v=3)
+
+我合并两个入口的增量会话，按项目和线程去重，跳过自动任务和子任务。候选经验保存后才更新游标。个案留在任务里，反复验证的判断才进规范或 Skill。
+
+[![新的诊断规则找到了正确的历史输入，却把能否重试当成了执行请求。两版各过两题，我保留旧版。](/assets/img/project-agent/regression.svg?v=3)](/assets/img/project-agent/regression.svg?v=3)
+
+这张模拟成绩单里，两版各答对两题，新版却把咨询当成执行。我会保留旧版，把第三题收入回归集，修好后换另一批原话复测。
+
+<details class="rebuild" markdown="1">
+<summary>展开离线验收命令和定时任务中断测试</summary>
+
+在使用这套模板生成的项目根目录运行。
+
+```sh
+python3 -B .agents/agent.py check
+python3 -B .agents/agent.py replay
+python3 -B .agents/host.py doctor
+python3 -B .agents/jobs.py templates
+```
+
+常规巡检用脚本执行，周报单列取数缺口。当天的代码、数据和会话检查缺一项，晚上的评估就暂停。我用模拟时钟检验到期与依赖，用本地账本按项目、任务、计划窗口和输入版本去重。两个进程争领同一批工作，只有一个成功。扫描后中断，未确认的记录下一次还能读到。真实任务还要核对时区、数据到齐时间、缺失窗口、负责人、告警去向、停用和回退办法。
+
+</details>
+
+## 我用导入项目验收这套方法
+{: #migration-check}
+
+复核 `bootstrap-project-agent` 时，我拿空底稿做了测试。**六张空图、零个工具，也能通过结构检查。** 于是我换成一个临时导入项目，保留原规则和未提交的 CSV，从头接了一遍。
+
+[![导入项目的离线演练。批次 17 第一次 CSV 只有 name 列，第二次有 id 和 name。按尝试读原文件证实第一次缺 id。](/assets/img/project-agent/import-rehearsal.svg)](/assets/img/project-agent/import-rehearsal.svg)
+
+我依据源文件填完六图，写了诊断卡和工具契约。轻量版和 Trellis 原生版都跑通了。两种入口得到相同计划，模拟网关返回两次记录，我再打开原 CSV 核对。
+
+我在便携版里补了两项验收。`check --rebuild` 列出空图和缺失的工具契约。`eval --actions` 核对逐题填报的动作范围和回读标记，缺少观察依据也会提示。**两项都不能代替真实联调。**
+
+| 直接复用 | 项目定制 | 真实联调 |
+|---|---|---|
+| 初始化脚本、图和卡片模板 | 业务术语、证据与专属 Skill | Trellis 版本、Hook 信任 |
+| 路由检查、工具适配器 | 数据来源、反例、回读规则 | 模型选路、MCP 凭据与权限 |
+| 会话游标、调度账本 | 群映射、时区、巡检指标 | 飞书收发、定时唤醒和告警 |
+
+第一天，我只跑通一件事。第一周，再用真实问法补地图和反例。等我在新会话里问“第 17 批第一次为什么失败”，它知道去找第一份 CSV，我才考虑把重复工作交给定时任务。

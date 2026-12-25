@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="883.125" viewBox="0 0 640 785" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">换成导入项目，我再跑一遍</title><desc id="description">本地演练。批次 17 的第一份 CSV 只有 name，第二份有 id 和 name。脚本根据文件分别返回拒绝和通过，再经模拟只读工具取回并核对原文。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="783" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">10</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">换成导入项目，我再跑一遍</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="104" width="592" height="62" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="320" y="144" fill="#fff" font-size="24" font-weight="630" text-anchor="middle">“第 17 批的第一次导入为什么失败？”</text>
+<g transform="translate(24 192)"><rect x="0" y="0" width="288" height="218" rx="12" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="144" y="39" fill="#a13d1b" font-size="24" font-weight="670" text-anchor="middle">第一次 · 拒绝</text>
+<rect x="16" y="61" width="256" height="85" rx="8" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="35" y="94" fill="#445f72" font-size="21" font-weight="660" text-anchor="start" class="mono">a.csv</text>
+<text x="35" y="129" fill="#132d41" font-size="25" font-weight="650" text-anchor="start" class="mono">name</text>
+<circle cx="42" cy="181" r="15" fill="#a13d1b"/><path d="M36 175l12 12m0 -12l-12 12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="72" y="190" fill="#a13d1b" font-size="23" font-weight="700" text-anchor="start" class="mono">ID_REQUIRED</text></g>
+<g transform="translate(328 192)"><rect x="0" y="0" width="288" height="218" rx="12" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="144" y="39" fill="#096c61" font-size="24" font-weight="670" text-anchor="middle">第二次 · 通过</text>
+<rect x="16" y="61" width="256" height="85" rx="8" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="35" y="94" fill="#445f72" font-size="21" font-weight="660" text-anchor="start" class="mono">b.csv</text>
+<text x="35" y="129" fill="#132d41" font-size="25" font-weight="650" text-anchor="start" class="mono">id, name</text>
+<circle cx="42" cy="181" r="15" fill="#096c61"/><path d="M35 181l5 5 9 -10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="72" y="190" fill="#096c61" font-size="23" font-weight="700" text-anchor="start" class="mono">OK</text></g>
+<path d="M168 410V435H472V410" fill="none" stroke="#445f72" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 435V466" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="469" width="592" height="161" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="45" y="508" fill="#265c96" font-size="24.5" font-weight="650" text-anchor="start">我在临时仓库里重建了这条路径</text>
+<text x="45" y="552" fill="#132d41" font-size="22.7" font-weight="610" text-anchor="start">status  →  diagnose  →  模拟工具取两次记录</text>
+<text x="45" y="598" fill="#132d41" font-size="22.7" font-weight="540" text-anchor="start">逐份打开原 CSV，确认第一次缺少 id 列。</text>
+<rect x="24" y="651" width="592" height="110" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="45" y="695" fill="#fff" font-size="23.5" font-weight="620" text-anchor="start">两次导入共用批次号，各自有一份表头。</text>
+<text x="45" y="734" fill="#d0edee" font-size="22.5" font-weight="520" text-anchor="start">迁移后，我仍然先找失败的那次输入。</text>
+</svg>

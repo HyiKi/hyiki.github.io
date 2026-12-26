@@ -8,7 +8,7 @@
 </defs>
 <rect x="1" y="1" width="638" height="718" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
 <rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
-<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">07</text>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">08</text>
 <text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">同一个包裹，我会怎么回答？</text>
 <path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="139" y="130" fill="#445f72" font-size="23" font-weight="650" text-anchor="middle">我听到的问题</text>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="832.5" viewBox="0 0 640 740" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">改了一个字段，哪三句话要重测？</title><desc id="description">测试库副本的 schedule.timestamp 改名为 due_at。模拟 09:30 刷新发现三条依赖旧列的查询，分别影响查进度、问原因和咨询重发。保留原目录，停止发布，待修订后重测。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#265c96"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="738" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">13</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">改了一个字段，哪三句话要重测？</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="106" width="592" height="100" rx="12" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="47" y="144" fill="#a13d1b" font-size="23" font-weight="670" text-anchor="start">我只改了测试库副本的一列</text>
+<text x="47" y="184" fill="#132d41" font-size="22" font-weight="600" text-anchor="start" class="mono">schedule.timestamp  →  schedule.due_at</text>
+<path d="M320 206V240" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="245" width="592" height="88" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="320" y="280" fill="#fff" font-size="24" font-weight="670" text-anchor="middle">09:30   ·   重新清点 SQLite</text>
+<text x="320" y="314" fill="#d1e4f0" font-size="22" font-weight="560" text-anchor="middle">表数仍是 3 / 3，三条查询都缺了原来的列</text>
+<path d="M54 333V531" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="54" cy="387" r="6" fill="#445f72"/>
+<path d="M54 387H85" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="90" y="357" width="526" height="60" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="110" y="396" fill="#265c96" font-size="23" font-weight="670" text-anchor="start">查进度</text>
+<text x="221" y="396" fill="#132d41" font-size="22" font-weight="540" text-anchor="start">“任务 A 到哪了？”</text>
+<circle cx="54" cy="458" r="6" fill="#445f72"/>
+<path d="M54 458H85" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="90" y="428" width="526" height="60" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="110" y="467" fill="#265c96" font-size="23" font-weight="670" text-anchor="start">问原因</text>
+<text x="221" y="467" fill="#132d41" font-size="22" font-weight="540" text-anchor="start">“为什么 A 出错后不见了？”</text>
+<circle cx="54" cy="529" r="6" fill="#445f72"/>
+<path d="M54 529H85" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="90" y="499" width="526" height="60" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="110" y="538" fill="#265c96" font-size="23" font-weight="670" text-anchor="start">问建议</text>
+<text x="221" y="538" fill="#132d41" font-size="22" font-weight="540" text-anchor="start">“我可以再发一次吗？”</text>
+<rect x="24" y="590" width="592" height="126" rx="12" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="46" y="629" fill="#096c61" font-size="25" font-weight="700" text-anchor="start">这轮停止更新，原目录保留</text>
+<text x="46" y="665" fill="#132d41" font-size="22" font-weight="540" text-anchor="start">旧查询可能已经失效，遇到冲突先报未知。</text>
+<text x="46" y="698" fill="#132d41" font-size="22" font-weight="540" text-anchor="start">修订表卡和工具，再用任务 A 与 B 重测。</text>
+</svg>

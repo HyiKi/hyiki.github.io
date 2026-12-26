@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="679.5" viewBox="0 0 640 604" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">我从哪几份文件开始读</title><desc id="description">接管阶段的 44 份文件分为三份入口、七份设计说明、九个工程脚本和二十五份可用材料。最后留下项目自己的入口、操作卡和工具。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#265c96"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="602" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">01</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">我从哪几份文件开始读</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="320" y="122" fill="#132f47" font-size="23" font-weight="700" text-anchor="middle" class="mono">bootstrap-project-agent   /   v1.2.0</text>
+<rect x="24" y="148" width="592" height="82" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="320" y="181" fill="#265c96" font-size="24" font-weight="700" text-anchor="middle">3 份入口材料</text>
+<text x="320" y="211" fill="#132d41" font-size="20" font-weight="550" text-anchor="middle" class="mono">README.md  ·  SKILL.md  ·  agents/openai.yaml</text>
+<path d="M119 234V261" fill="none" stroke="#445f72" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="268" width="190" height="125" rx="12" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="119" y="303" fill="#132f47" font-size="22" font-weight="660" text-anchor="middle" class="mono">references/</text>
+<text x="119" y="340" fill="#132f47" font-size="26" font-weight="710" text-anchor="middle">7 份</text>
+<text x="119" y="374" fill="#132d41" font-size="19" font-weight="540" text-anchor="middle">调查和设计方法</text>
+<path d="M119 400V427H320" fill="none" stroke="#445f72" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 234V261" fill="none" stroke="#445f72" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="225" y="268" width="190" height="125" rx="12" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="320" y="303" fill="#096c61" font-size="22" font-weight="660" text-anchor="middle" class="mono">scripts/</text>
+<text x="320" y="340" fill="#096c61" font-size="26" font-weight="710" text-anchor="middle">9 份</text>
+<text x="320" y="374" fill="#132d41" font-size="19" font-weight="540" text-anchor="middle">生成、接入与验收</text>
+<path d="M320 400V427H320" fill="none" stroke="#445f72" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M521 234V261" fill="none" stroke="#445f72" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="426" y="268" width="190" height="125" rx="12" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="521" y="303" fill="#a13d1b" font-size="22" font-weight="660" text-anchor="middle" class="mono">assets/</text>
+<text x="521" y="340" fill="#a13d1b" font-size="26" font-weight="710" text-anchor="middle">25 份</text>
+<text x="521" y="374" fill="#132d41" font-size="19" font-weight="540" text-anchor="middle">工具、模板和手册</text>
+<path d="M521 400V427H320" fill="none" stroke="#445f72" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M320 429V460" fill="none" stroke="#445f72" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="468" width="592" height="94" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="320" y="505" fill="white" font-size="22" font-weight="620" text-anchor="middle">Codex 结合新项目的源码、测试和岗位需求</text>
+<text x="320" y="537" fill="white" font-size="22" font-weight="500" text-anchor="middle">留下项目自己的入口、操作卡、工具和验收题</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="981" viewBox="0 0 640 872" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">同一件事，我从六个角度看</title><desc id="description">我为 Huey 画了六张地图，共二十七条有出处的关系。系统看交接，执行看复现，领域看状态，数据看标识，变更看回归，风险看副作用。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#265c96"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="870" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">02</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">同一件事，我从六个角度看</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="26" y="123" fill="#132f47" font-size="24" font-weight="670" text-anchor="start">H-102 第一次为什么失败？</text>
+<text x="614" y="123" fill="#445f72" font-size="21" font-weight="580" text-anchor="end">共 27 条关系</text>
+<rect x="24" y="149" width="592" height="91" rx="12" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="160" width="78" height="69" rx="10" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="73" y="188" fill="white" font-size="23" font-weight="680" text-anchor="middle">系统</text>
+<text x="73" y="214" fill="white" font-size="17" font-weight="520" text-anchor="middle">6 条</text>
+<text x="128" y="184" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">谁把工作交给谁？</text>
+<text x="128" y="218" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">提交端  →  队列  →  执行端</text>
+<rect x="24" y="250" width="592" height="91" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="261" width="78" height="69" rx="10" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="73" y="289" fill="white" font-size="23" font-weight="680" text-anchor="middle">执行</text>
+<text x="73" y="315" fill="white" font-size="17" font-weight="520" text-anchor="middle">3 条</text>
+<text x="128" y="285" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">我怎样亲手复现？</text>
+<text x="128" y="319" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">让首次执行报错  →  取出重试任务再执行</text>
+<rect x="24" y="351" width="592" height="91" rx="12" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="362" width="78" height="69" rx="10" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="73" y="390" fill="white" font-size="23" font-weight="680" text-anchor="middle">领域</text>
+<text x="73" y="416" fill="white" font-size="17" font-weight="520" text-anchor="middle">7 条</text>
+<text x="128" y="386" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">什么才算完成？</text>
+<text x="128" y="420" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">首次报错  →  重新入队  →  第二次函数完成</text>
+<rect x="24" y="452" width="592" height="91" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="463" width="78" height="69" rx="10" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="73" y="491" fill="white" font-size="23" font-weight="680" text-anchor="middle">数据</text>
+<text x="73" y="517" fill="white" font-size="17" font-weight="520" text-anchor="middle">4 条</text>
+<text x="128" y="487" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">怎样找回第一次？</text>
+<text x="128" y="521" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">任务编号  →  同号事件  →  按执行轮次核对</text>
+<rect x="24" y="553" width="592" height="91" rx="12" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="564" width="78" height="69" rx="10" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="73" y="592" fill="white" font-size="23" font-weight="680" text-anchor="middle">变更</text>
+<text x="73" y="618" fill="white" font-size="17" font-weight="520" text-anchor="middle">3 条</text>
+<text x="128" y="588" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">改过之后重测什么？</text>
+<text x="128" y="622" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">信号语义变动  →  对照原测试  →  双入口复测</text>
+<rect x="24" y="654" width="592" height="91" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<rect x="34" y="665" width="78" height="69" rx="10" fill="#265c96" stroke="none" stroke-width="1.6"/>
+<text x="73" y="693" fill="white" font-size="23" font-weight="680" text-anchor="middle">风险</text>
+<text x="73" y="719" fill="white" font-size="17" font-weight="520" text-anchor="middle">4 条</text>
+<text x="128" y="689" fill="#132d41" font-size="24" font-weight="670" text-anchor="start">哪种读取会改变现场？</text>
+<text x="128" y="723" fill="#132d41" font-size="20" font-weight="510" text-anchor="start">默认取结果可能移除记录  →  只读查键是否存在</text>
+<rect x="24" y="778" width="592" height="62" rx="12" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="320" y="815" fill="white" font-size="22" font-weight="620" text-anchor="middle">每条线都要能回到原文，还要经得起反例。</text>
+</svg>

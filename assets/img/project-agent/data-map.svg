@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="990" viewBox="0 0 640 880" role="img" aria-labelledby="title description" lang="zh-CN">
+<title id="title">数据地图先对总数</title><desc id="description">示意数据。每个数据源、每个 schema 单独计数，再和实际看到的对象数对比。对齐才算完整。看不到的部分标未知，不能当作已删除。对象再落到按业务域分的表卡和查询配方。</desc>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
+<marker id="green" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#096c61"/></marker>
+<marker id="red" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#a13d1b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#265c96"/></marker>
+</defs>
+<rect x="1" y="1" width="638" height="878" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
+<rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">04</text>
+<text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">数据地图先对总数</text>
+<path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="103" width="592" height="63" rx="12" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
+<text x="320" y="144" fill="#265c96" font-size="24" font-weight="650" text-anchor="middle">数据源 × 环境 × schema，各算各的</text>
+<text x="45" y="206" fill="#445f72" font-size="20" font-weight="600" text-anchor="start">数据源 · 示意数字</text>
+<text x="410" y="206" fill="#445f72" font-size="20" font-weight="600" text-anchor="middle">可见 / 总数</text>
+<text x="560" y="206" fill="#445f72" font-size="20" font-weight="600" text-anchor="middle">结论</text>
+<rect x="24" y="222" width="592" height="58" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="44" y="259" fill="#132d41" font-size="21" font-weight="560" text-anchor="start">订单库 · 测试 · main</text>
+<text x="410" y="259" fill="#132d41" font-size="21" font-weight="620" text-anchor="middle" class="mono">128 / 128</text>
+<rect x="512" y="233" width="92" height="36" rx="8" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="558" y="258" fill="#096c61" font-size="19" font-weight="660" text-anchor="middle">完整</text>
+<rect x="24" y="292" width="592" height="58" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="44" y="329" fill="#132d41" font-size="21" font-weight="560" text-anchor="start">订单库 · 测试 · history</text>
+<text x="410" y="329" fill="#132d41" font-size="21" font-weight="620" text-anchor="middle" class="mono">41 / 41</text>
+<rect x="512" y="303" width="92" height="36" rx="8" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="558" y="328" fill="#096c61" font-size="19" font-weight="660" text-anchor="middle">完整</text>
+<rect x="24" y="362" width="592" height="58" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="44" y="399" fill="#132d41" font-size="21" font-weight="560" text-anchor="start">报表库 · 测试 · public</text>
+<text x="410" y="399" fill="#132d41" font-size="21" font-weight="620" text-anchor="middle" class="mono">52 / 未知</text>
+<rect x="512" y="373" width="92" height="36" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="558" y="398" fill="#a13d1b" font-size="19" font-weight="660" text-anchor="middle">缺总数</text>
+<rect x="24" y="432" width="592" height="58" rx="10" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
+<text x="44" y="469" fill="#132d41" font-size="21" font-weight="560" text-anchor="start">归档库 · 测试 · audit</text>
+<text x="410" y="469" fill="#132d41" font-size="21" font-weight="620" text-anchor="middle" class="mono">0 / 17</text>
+<rect x="512" y="443" width="92" height="36" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="558" y="468" fill="#a13d1b" font-size="19" font-weight="660" text-anchor="middle">无权限</text>
+<rect x="24" y="516" width="592" height="104" rx="12" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
+<text x="45" y="556" fill="#a13d1b" font-size="23" font-weight="670" text-anchor="start">看不到的表，我只写“未知”</text>
+<text x="45" y="594" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">下一轮看不到，也不能推断表已经删除。</text>
+<path d="M320 620V656" fill="none" stroke="#445f72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="24" y="658" width="290" height="196" rx="12" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="45" y="698" fill="#096c61" font-size="24" font-weight="680" text-anchor="start">表卡</text>
+<text x="45" y="736" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">一行代表什么</text>
+<text x="45" y="770" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">谁写谁读、时区</text>
+<text x="45" y="804" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">主键、索引、外键</text>
+<text x="45" y="838" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">有效条件与排除项</text>
+<rect x="326" y="658" width="290" height="196" rx="12" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
+<text x="347" y="698" fill="#096c61" font-size="24" font-weight="680" text-anchor="start">查询配方</text>
+<text x="347" y="736" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">对应哪件岗位事项</text>
+<text x="347" y="770" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">关联键和去重</text>
+<text x="347" y="804" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">交叉验证</text>
+<text x="347" y="838" fill="#132d41" font-size="21" font-weight="540" text-anchor="start">什么时候停下</text>
+</svg>

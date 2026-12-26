@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="2981.25" viewBox="0 0 640 2650" role="img" aria-labelledby="title description" lang="zh-CN">
-<title id="title">Codex 工作区的一次诊断</title><desc id="description">1 提问者 到 Codex，从目标项目根打开一个新会话。2 Codex 到 Codex，加载生效的 AGENTS.md 与 Skill 索引。3 提问者 到 Codex，选中含 P17 的记录，询问失败原因。4 Codex 到 Hook，提交本轮原话 · UserPromptSubmit。5 Hook 到 Trellis，结合项目配置、状态根查会话任务。6 Trellis 到 Hook，项目有效，目前没有开发任务。7 Hook 到 Codex，补入项目 ID、任务状态和 inline 模式。8 Codex 到 Trellis，按入口读工作流，核对当前目录与任务。9 Codex 到 Codex，从选中内容提取 P17，确认只读诊断。10 Codex 到 路由表，按项目入口查别名、意图与依赖声明。11 路由表 到 Codex，命中分流诊断，只读，跳过领域选择。12 Codex 到 操作卡，按计划读诊断卡与数据库、日志指引。13 操作卡 到 Codex，返回查证顺序、停止条件和回读要求。14 Codex 到 Codex，补读领域、数据、系统图和工具契约。15 Codex 到 MCP，核对环境，用 servers 找已启用的服务。16 Codex 到 MCP，按服务列出 tools，选库和日志的只读工具。17 Codex 到 MCP，用 tools --schema 逐一核对参数定义。18 MCP 到 Codex，返回所需字段、类型和约束。19 Codex 到 MCP，call · 按 P17 和事件时间查分流记录。20 MCP 到 数据源，读取结果和每次尝试的轨迹。21 数据源 到 MCP，09:12 的 A1 失败，09:18 的 A2 成功。22 MCP 到 Codex，返回尝试编号、时间和轨迹原文。23 Codex 到 MCP，call · 用 A1 时间窗和标识查日志。24 MCP 到 数据源，按精确标识检索，围绕命中点收窄范围。25 数据源 到 MCP，返回当次规则 R7、输入和候选变化。26 MCP 到 Codex，返回原始日志与定位依据。27 Codex 到 Codex，核对 A1，邮编为空，候选数从 2 降到 0。28 Codex 到 Codex，对照 A2，分清直接原因和上游未知项。29 Codex 到 提问者，答复失败原因、证据和下一步，未重试。30 Codex 到 Hook，回合结束触发 Stop 自评。31 Hook 到 Hook，低分时记复核线索，等待独立复盘。</desc>
+<title id="title">Codex 工作区的一次诊断</title><desc id="description">1 提问者 到 Codex，从目标项目根打开一个新会话。2 Codex 到 Codex，加载生效的 AGENTS.md 与 Skill 索引。3 提问者 到 Codex，选中含 P17 的记录，询问失败原因。4 Codex 到 Hook，提交本轮原话 · UserPromptSubmit。5 Hook 到 Trellis，结合项目配置、状态根查会话任务。6 Trellis 到 Hook，项目有效，目前没有开发任务。7 Hook 到 Codex，补入项目 ID、任务状态和 inline 模式。8 Codex 到 Trellis，按入口读工作流，核对当前目录与任务。9 Codex 到 Codex，从选中内容提取 P17，确认只读诊断。10 Codex 到 路由表，查岗位目录，按对象和目标选择意图。11 路由表 到 Codex，命中分流诊断，返回依赖，只读。12 Codex 到 操作卡，先读状态卡，再读分流诊断卡。13 操作卡 到 Codex，返回查证顺序、停止条件和回读要求。14 Codex 到 Codex，补读三张图、表卡、配方和工具契约。15 Codex 到 MCP，核对环境，用 servers 找已启用的服务。16 Codex 到 MCP，按服务列出 tools，选库和日志的只读工具。17 Codex 到 MCP，用 tools --schema 逐一核对参数定义。18 MCP 到 Codex，返回所需字段、类型和约束。19 Codex 到 MCP，call · 按 P17 和事件时间查分流记录。20 MCP 到 数据源，读取结果和每次尝试的轨迹。21 数据源 到 MCP，09:12 的 A1 失败，09:18 的 A2 成功。22 MCP 到 Codex，返回尝试编号、时间和轨迹原文。23 Codex 到 MCP，call · 用 A1 时间窗和标识查日志。24 MCP 到 数据源，按精确标识检索，围绕命中点收窄范围。25 数据源 到 MCP，返回当次规则 R7、输入和候选变化。26 MCP 到 Codex，返回原始日志与定位依据。27 Codex 到 Codex，核对 A1，邮编为空，候选数从 2 降到 0。28 Codex 到 Codex，对照 A2，分清直接原因和上游未知项。29 Codex 到 提问者，答复失败原因、证据和下一步，未重试。30 Codex 到 Hook，回合结束触发 Stop 自评。31 Hook 到 Hook，低分时记复核线索，等待独立复盘。</desc>
 <style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.mono{font-family:ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}</style>
 <defs>
 <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#445f72"/></marker>
@@ -8,7 +8,7 @@
 </defs>
 <rect x="1" y="1" width="638" height="2648" rx="19" fill="#fff" stroke="#ccd9e0" stroke-width="1.6"/>
 <rect x="24" y="23" width="58" height="41" rx="9" fill="#132f47" stroke="none" stroke-width="1.6"/>
-<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">05</text>
+<text x="53" y="52" fill="#fff" font-size="23" font-weight="700" text-anchor="middle" class="mono">08</text>
 <text x="98" y="54" fill="#132d41" font-size="29" font-weight="700" text-anchor="start">Codex 工作区的一次诊断</text>
 <path d="M24 84H616" fill="none" stroke="#ccd9e0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="20" y="101" width="600" height="57" rx="10" fill="#132f47" stroke="none" stroke-width="1.6"/>
@@ -133,19 +133,19 @@
 <rect x="14" y="1001" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
 <text x="31.5" y="1024" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">10</text>
 <rect x="75.80000000000004" y="998" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="263" y="1020" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按项目入口查别名、意图与依赖声明</text>
+<text x="263" y="1020" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">查岗位目录，按对象和目标选择意图</text>
 <path d="M152 1036H374" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <circle cx="152" cy="1036" r="4.7" fill="#265c96"/>
 <rect x="14" y="1058" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
 <text x="31.5" y="1081" fill="#096c61" font-size="19" font-weight="650" text-anchor="middle" class="mono">11</text>
 <rect x="75.80000000000004" y="1055" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="263" y="1077" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">命中分流诊断，只读，跳过领域选择</text>
+<text x="263" y="1077" fill="#096c61" font-size="22.4" font-weight="570" text-anchor="middle">命中分流诊断，返回依赖，只读</text>
 <path d="M374 1093H152" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
 <circle cx="374" cy="1093" r="4.7" fill="#5d4888"/>
 <rect x="14" y="1115" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
 <text x="31.5" y="1138" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">12</text>
 <rect x="112.80000000000004" y="1112" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="300" y="1134" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">按计划读诊断卡与数据库、日志指引</text>
+<text x="300" y="1134" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">先读状态卡，再读分流诊断卡</text>
 <path d="M152 1150H448" fill="none" stroke="#445f72" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <circle cx="152" cy="1150" r="4.7" fill="#265c96"/>
 <rect x="14" y="1172" width="35" height="32" rx="7" fill="#e3f5ee" stroke="none" stroke-width="1.6"/>
@@ -157,7 +157,7 @@
 <rect x="14" y="1229" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
 <text x="31.5" y="1252" fill="#445f72" font-size="19" font-weight="650" text-anchor="middle" class="mono">14</text>
 <rect x="58" y="1226" width="374.3999999999999" height="28" rx="4" fill="#fff" stroke="none" stroke-width="1.6"/>
-<text x="245.19999999999996" y="1248" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">补读领域、数据、系统图和工具契约</text>
+<text x="245.19999999999996" y="1248" fill="#132d41" font-size="22.4" font-weight="540" text-anchor="middle">补读三张图、表卡、配方和工具契约</text>
 <path d="M152 1258h44v13H152" fill="none" stroke="#445f72" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
 <circle cx="152" cy="1258" r="4" fill="#265c96"/>
 <rect x="14" y="1286" width="35" height="32" rx="7" fill="#f1f5f8" stroke="none" stroke-width="1.6"/>
@@ -185,7 +185,7 @@
 <path d="M522 1492H152" fill="none" stroke="#096c61" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)" stroke-dasharray="6 7"/>
 <circle cx="522" cy="1492" r="4.7" fill="#096c61"/>
 <rect x="19" y="1514" width="602" height="44" rx="8" fill="#fff0dd" stroke="none" stroke-width="1.6"/>
-<text x="35" y="1544" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">没有匹配别名时，按领域选一个主责。</text>
+<text x="35" y="1544" fill="#a13d1b" font-size="21.5" font-weight="570" text-anchor="start">快捷路径未命中时，按领域选一个主责。</text>
 <rect x="15" y="1575" width="610" height="45" rx="9" fill="#ecf4ff" stroke="none" stroke-width="1.6"/>
 <rect x="15" y="1575" width="49" height="45" rx="9" fill="#265c96" stroke="none" stroke-width="1.6"/>
 <text x="39" y="1606" fill="#fff" font-size="24" font-weight="710" text-anchor="middle" class="mono">C</text>
